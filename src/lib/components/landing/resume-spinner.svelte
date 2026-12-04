@@ -63,12 +63,25 @@
 	<a
 		href={url}
 		download="Baptiste DAUPHOUY.pdf"
-		class="absolute left-0 top-0 flex h-full w-full rotate-90 items-center justify-center rounded-full text-2xl transition-[transform,_color] duration-300 hover:rotate-0 hover:text-secondary/60 focus-visible:text-secondary/60 md:text-3xl"
+		aria-label={text}
+		class="absolute left-0 top-0 flex h-full w-full rotate-90 items-center justify-center rounded-full transition-[transform,_color] duration-300 hover:rotate-0 hover:text-secondary/60 focus-visible:text-secondary/60"
 		on:mouseenter={handleMouseEnter}
 		on:mouseleave={handleMouseLeave}
 		on:focus={handleMouseEnter}
 		on:blur={handleMouseLeave}
 	>
-		&RightArrow;
+		<!-- An SVG instead of the → glyph: font metrics put the glyph off the circle's center -->
+		<svg
+			class="h-6 w-6 md:h-8 md:w-8"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path d="M4 12h16M14 6l6 6-6 6" />
+		</svg>
 	</a>
 </div>
