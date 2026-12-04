@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ArrowIcon from '$lib/components/arrow-icon.svelte';
+
 	export let as: 'button' | 'a' = 'button';
 	export let href: string = '';
 </script>
@@ -13,10 +15,9 @@
 >
 	<slot />
 	{#if as === 'a'}
-		<div
-			class="absolute ml-2 inline-block opacity-0 transition-opacity duration-300 group-hover/button:opacity-100 group-focus-visible/button:opacity-100"
-		>
-			&RightArrow;
-		</div>
+		<ArrowIcon
+			class="absolute top-1/2 ml-2 inline-block h-3.5 w-3.5 -translate-y-1/2 opacity-0 transition-opacity duration-300 group-hover/button:opacity-100 group-focus-visible/button:opacity-100"
+			strokeWidth={2.5}
+		/>
 	{/if}
 </svelte:element>

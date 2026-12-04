@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ArrowIcon from '$lib/components/arrow-icon.svelte';
+
 	export let text: string;
 	export let url: string;
 
@@ -70,18 +72,6 @@
 		on:focus={handleMouseEnter}
 		on:blur={handleMouseLeave}
 	>
-		<!-- An SVG instead of the → glyph: font metrics put the glyph off the circle's center -->
-		<svg
-			class="h-6 w-6 md:h-8 md:w-8"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.5"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"
-		>
-			<path d="M4 12h16M14 6l6 6-6 6" />
-		</svg>
+		<ArrowIcon class="h-6 w-6 md:h-8 md:w-8" />
 	</a>
 </div>
